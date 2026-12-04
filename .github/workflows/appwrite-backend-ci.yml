@@ -2,9 +2,6 @@ name: Appwrite Backend CI
 
 on:
   pull_request:
-    paths:
-      - backend/appwrite/**
-      - .github/workflows/appwrite-backend-ci.yml
   push:
     paths:
       - backend/appwrite/**

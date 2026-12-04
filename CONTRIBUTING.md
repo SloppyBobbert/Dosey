@@ -41,6 +41,22 @@ medication or patient data. Describe the change, link relevant evidence, list
 the checks you ran, and state any safety, local-data, pairing, or deployment
 effects. Use the pull request template and call out checks that do not apply.
 
+## Proposed checks for `main`
+
+After the Appwrite workflow runs on all pull requests, configure a branch
+ruleset for `main`. Block force pushes and require changes through pull
+requests. Require these GitHub Actions job checks to pass:
+
+- Mobile: `Flutter format, analyze, test, Android flavors`
+- Firmware: `Native tests, XIAO builds, static checks`
+- Web: `Validate auth-disabled and auth-enabled web builds`
+- Backend: `Appwrite backend tests and build`
+
+Do not add release, deployment, or production smoke jobs to this list. They do
+not run on pull requests. Before you enable the ruleset, confirm that all four
+checks report on a pull request that changes neither the backend nor its
+workflow. If you rename a required job, also update the ruleset.
+
 ## Dependencies and review ownership
 
 Keep dependency updates targeted and locked. Update dependencies for security,
